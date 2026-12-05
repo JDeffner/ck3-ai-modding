@@ -1,0 +1,4 @@
+interface:
+  display_name: "CK3 Encyclopedia"
+  short_description: "Write native CK3 concepts and linked entries"
+  default_prompt: "Use $ck3-encyclopedia to add readable, linked encyclopedia entries to this Crusader Kings III mod."

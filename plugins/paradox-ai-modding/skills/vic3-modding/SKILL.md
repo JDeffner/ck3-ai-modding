@@ -7,6 +7,12 @@ description: Create, change, and debug Victoria 3 mods, including buildings, pro
 
 The maintained source is plugins/paradox-ai-modding/skills/vic3-modding/ in JDeffner/paradox-ai-modding. Keep local paths in the mod project. Edit the source repository, then update installed copies.
 
+When Toolkit MCP tools are available, start with `pxtk_status` and confirm that the configured game is `vic3`, the mod is the intended editable root, and source paths are current. Use the installed tool schemas for research and preparation; inspect previews before authorized writes. These tools are optional. The standalone lookup helper below still works without the plugin's MCP server, and Toolkit coverage does not replace Victoria 3 engine checks.
+
+During first-time plugin setup, check whether `pxtk` is on PATH. If missing, offer once to install the optional terminal command with `pnpm add -g pxtk-cli@latest`. Run it only if the user chooses installation, then verify `pxtk --version` through PATH. Respect an earlier answer. Missing global-bin setup or a required new terminal remains an unfinished installation step; the plugin's automatic MCP server does not require this global install.
+
+For a suspected pxtk CLI/MCP defect, first ask whether the user wants a report prepared for [the CLI issue tracker](https://github.com/JDeffner/paradox-toolkit-cli/issues). Wait for agreement before report-specific collection, issue searches or drafting; an explicit request to prepare a report already supplies it. If they decline or have not answered, continue modding without a report and do not repeat the offer. After agreement, distinguish configuration errors, documented limits, game bugs and validator findings. Include the actual failing CLI/server version, relevant environment, reproduction steps, expected/actual results and minimal redacted evidence. Check issue instructions and duplicates, then show the draft. Preparation consent does not authorize posting. Submit only with explicit authorization through an available authenticated GitHub tool, returning the actual URL. A matching issue can receive an approved comment instead. If posting is unavailable, provide the approved draft and issue link.
+
 In commands below, <skill> means the absolute directory containing this SKILL.md. Resolve it from the loaded skill location and substitute it before running commands. It is not an environment variable. The lookup script uses Python 3 with no third-party dependencies.
 
 Victoria 3 mods are Paradox (Jomini) script: `.txt` databases under `common/` and `events/`,

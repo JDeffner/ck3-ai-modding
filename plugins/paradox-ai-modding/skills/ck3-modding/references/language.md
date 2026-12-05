@@ -157,6 +157,8 @@ preprocessor (`@name = value`, `@[expr]` inline math, `@:define`/`@:insert`). It
 parsing and knows nothing about game logic. Paradox's guidance: **always prefer scripted
 effects/triggers/values when they exist**; use `@` only for file-local constants and math.
 
+Script values do not accept `$PARAM$` arguments. Use a scripted effect or trigger for parameter substitution, or compute a numeric value through a named script value. Macro arguments cannot carry arbitrary blocks; do not pass a range block as an argument. These limits were recorded during CK3 1.19 authoring.
+
 ## Variables, flags, lists
 
 | Kind | Set | Read | Notes |
@@ -191,3 +193,15 @@ every_ruler = {
 insert). Bounded lists anchored to a durable global object (a faith, a title, a global var) are
 the standard way to model rosters/societies — worked examples in `mods/pod.md` (Camarilla) and
 `mods/agot.md` (spy network, banking shareholders).
+
+## Runtime pitfalls recorded in CK3 1.19
+
+- An iterator can select its whole candidate pool before its effects run. A `limit` that reads a running maximum or list size can therefore admit candidates using the old value. Compare each candidate inside the iterator body, and enforce a list cap at insertion. Test both candidate orders and the winning score.
+- Guard an absent variable list before reading its size. The syntax is `variable_list_size = { name = my_list value >= 1 }`; a recorded dump incorrectly documented the comparison as `target`.
+- A variable identifier with no active writer can log an error on every read or clear. Adding another read as a guard does not repair that identifier. Remove obsolete reads and migration clears when their writer is gone. GUI-only reads can produce the reverse warning, a variable set but never used.
+- Variables cannot store arbitrary player-entered text. A character reference can preserve text through that character's name, but dead carriers can be pruned and disappear from variable lists. If a dead carrier must persist, run `make_unprunable` after its death effect. The engine rejects that effect on a living character.
+- `set_variable` accepts a random range, for example `value = { 1 40 }`. A timed variable can give decisions, events and GUI entry points one shared cooldown.
+- `ordered_courtier` with `max` can log a range error when fewer candidates exist. Use `check_range_bounds = no` when fewer results are valid.
+- Negative `add_gold` values were rejected; use the appropriate removal effect, such as `remove_short_term_gold`. The character flag setter is `add_character_flag`, not `set_character_flag`. `destroy_artifact` is a character-scope effect taking an artifact target, not an artifact-scope `= yes` command. Confirm the target build's signatures before adapting these calls.
+
+These are retained field observations, not a fresh check of every later build. Confirm changed signatures in the installed dump and reproduce the affected boundary when adapting them.

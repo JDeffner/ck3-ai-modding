@@ -70,12 +70,9 @@ Set via Steam → Properties → Launch Options.
 - Mods don't invalidate ironman; checksum (main menu, bottom-right) matters for multiplayer —
   all players need identical mods and load order.
 
-## Engine file layering (clausewitz → jomini → game → mod)
+## Engine sources outside game/
 
-`<game>` is only the top layer of vanilla. The install root (the folder containing `<game>`) also
-holds two engine layers that load *before* it: `clausewitz/` (lowest) and `jomini/`. Effective
-resolution order is **clausewitz → jomini → game → mod**; a later layer overrides an earlier one,
-exactly like a mod overrides `game/`. Your mod can override jomini/clausewitz definitions too.
+The install root also contains `jomini/` and `clausewitz/`. Include relevant `jomini/` sources when looking up base GUI templates, defines and localization. A directory inventory does not establish a universal load order or override rule. Check the target database: text-format tags, for example, use first-definition-wins with explicit `override = yes`, as described in [content.md](content.md).
 
 **`jomini/` — engine content modders actually use** (grep it, not just `game/`):
 
@@ -86,9 +83,7 @@ exactly like a mod overrides `game/`. Your mod can override jomini/clausewitz de
 | Logic-trigger localization (`AND`/`OR`/`NOT` tooltip text) | `jomini/common/trigger_localization/` |
 | Notification-window GUI | `jomini/gui/notifications/` |
 
-**`clausewitz/` — engine *tooling* only, not mod content.** `gui_editor`, `node_editor`,
-`particle_editor`, `pdx_profiler`. Don't look here for game data. In particular `clausewitz/fonts/`
-are **editor** fonts (Open Sans, Roboto Mono) — the real in-game fonts are in `<game>\fonts\`.
+The inspected `clausewitz/` tree contains editor and profiler resources, including `gui_editor`, `node_editor`, `particle_editor` and `pdx_profiler`. Its presence alone does not prove another general mod-content layer. The recorded `clausewitz/fonts/` files were editor fonts (Open Sans and Roboto Mono); read `<game>/fonts/` for in-game font definitions.
 
 **`<game>\data_binding\*.txt`** defines the engine's GUI macro functions — the readable reference
 for the `[ ]` datamodel expressions you write in `.gui` files (see `gui.md`).

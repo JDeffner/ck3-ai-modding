@@ -1,5 +1,7 @@
 # Mod-vs-mod compatibility
 
+For an old-vanilla/new-vanilla/mod comparison, use [version-transitions.md](version-transitions.md). A game update also needs schema, dependency, and runtime checks that a mod-to-mod overlap list cannot establish.
+
 (Override mechanics between a mod and vanilla are in `setup.md`. This file is about conflicts
 **between two mods** and how to detect/resolve them.)
 

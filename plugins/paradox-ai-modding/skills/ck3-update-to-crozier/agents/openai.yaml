@@ -1,0 +1,4 @@
+interface:
+  display_name: "CK3 Update to Crozier"
+  short_description: "Migrate CK3 mods from 1.19.0.6 to Crozier 1.20.0.2"
+  default_prompt: "Use $ck3-update-to-crozier to update this CK3 mod from 1.19.0.6 to 1.20.0.2 while preserving its intended behavior."

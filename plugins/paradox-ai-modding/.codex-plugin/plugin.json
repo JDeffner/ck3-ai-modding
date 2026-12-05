@@ -1,17 +1,18 @@
 {
   "name": "paradox-ai-modding",
-  "version": "0.1.0",
-  "description": "Grounded CK3 and Victoria 3 modding, CK3 interface work, and evidence-based playtesting.",
+  "version": "0.2.1",
+  "description": "CK3 and Victoria 3 modding skills, CK3 GUI, activities, bookmarks, encyclopedia, playtesting, crash analysis, Crozier migration, and local Toolkit tools.",
   "author": {
     "name": "Joel Deffner"
   },
   "repository": "https://github.com/JDeffner/paradox-ai-modding",
   "license": "GPL-3.0",
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Paradox AI Modding",
     "shortDescription": "Build and test CK3 and Victoria 3 mods.",
-    "longDescription": "Game-specific skills use installed schemas, vanilla examples, validators, and runtime evidence. Includes CK3 scripting, GUI, and playtesting plus Victoria 3 modding and documentation lookup.",
+    "longDescription": "Nine skills use installed schemas, vanilla examples, validators, and runtime evidence for CK3 scripting, GUI, activities, bookmarks, encyclopedia, playtesting, crash analysis, Crozier migration and Victoria 3 modding. Includes the local Paradox Toolkit MCP server from npm's latest release channel.",
     "developerName": "Joel Deffner",
     "category": "Productivity",
     "capabilities": [],

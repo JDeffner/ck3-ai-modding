@@ -9,6 +9,10 @@ Build the requested screen with native CK3 widgets and verify both its appearanc
 
 ## Establish the surface
 
+For bookmark cards, starting-ruler identity, location overlays or preview portraits, use [ck3-bookmarks](../ck3-bookmarks/SKILL.md) to trace presentation and campaign setup before changing the frontend GUI.
+
+If pxtk is installed, [toolkit commands](../ck3-modding/references/pxtk.md) cover texture inspection/conversion, source lookups, localization and conservative GUI formatting. Preview preparation writes before applying them. DDS conversion alone does not establish that the texture works in its target widget.
+
 Read the project's UI rules and relevant existing `.gui` file. Reuse confirmed paths, or read [environment.md](../ck3-modding/references/environment.md). The game and Workshop installations are read-only sources. Keep temporary test UI in a separate test mod or the project's development area outside its shipping folder.
 
 Find the native window or widget closest to the requested behavior. Read its types, templates, and callers. For unfamiliar bindings, inspect fresh `dump_data_types` output and a working vanilla caller. Do not assume an object available in one window exists in another.
@@ -24,6 +28,10 @@ Read the relevant sections of [gui.md](../ck3-modding/references/gui.md) for exa
 5. Verify textures and widget types against the intended playset. Workshop examples may use assets absent from vanilla. Add every localization key the screen reads.
 
 For script behavior, follow [ck3-modding](../ck3-modding/SKILL.md). Keep gameplay effects shared when a decision and a panel button expose the same action.
+
+### Script-backed selection menus
+
+For a fixed set of options in an independent scripted window, use the [tested sort-menu recipe](references/scripted-sort-menus.md). It covers explicit script arguments, native dropdown skins, overlay draw order, input bounds, and `margin_widget`. Do not assume a native controller's selection callback exposes a script flag or row index in a custom window. A click sound, changing display label, or clean Tiger result does not prove the saved selection changed.
 
 ## Verify
 

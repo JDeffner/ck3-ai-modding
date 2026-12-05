@@ -15,11 +15,18 @@ class TestPackage(unittest.TestCase):
     def test_manifests_share_identity_version_and_skills(self):
         codex = read_json(PLUGIN / ".codex-plugin/plugin.json")
         claude = read_json(PLUGIN / ".claude-plugin/plugin.json")
-        for field in ("name", "version", "skills", "license"):
+        for field in ("name", "version", "skills", "license", "mcpServers"):
             self.assertEqual(codex[field], claude[field], field)
         skills = (PLUGIN / codex["skills"]).resolve()
         self.assertEqual(skills, PLUGIN / "skills")
         self.assertTrue(list(skills.glob("*/SKILL.md")))
+
+    def test_toolkit_server_follows_latest_without_a_global_install(self):
+        manifest = read_json(PLUGIN / ".codex-plugin/plugin.json")
+        self.assertEqual(manifest["mcpServers"], "./.mcp.json")
+        server = read_json(PLUGIN / manifest["mcpServers"])["mcpServers"]["pxtk"]
+        self.assertEqual(server["command"], "pnpm")
+        self.assertEqual(server["args"], ["dlx", "pxtk-cli@latest", "mcp"])
 
     def test_catalogs_resolve_to_the_plugin(self):
         codex = read_json(REPO / ".agents/plugins/marketplace.json")
