@@ -2,7 +2,7 @@
 
 Crusader Kings III mod. Target build: <version>. Source folder: <path>. Launcher descriptor: <path>. Prefix: <prefix>.
 
-Use ck3-modding for script and content work, ck3-gui for interface work, and ck3-playtest for runtime verification. These skills provide the reusable workflow. This file holds project-specific facts.
+Use ck3-modding for script and content work, ck3-gui for interface work, ck3-encyclopedia for linked concepts and reference entries, and ck3-playtest for runtime verification. These skills provide the reusable workflow. This file holds project-specific facts.
 
 ## Machine paths
 

@@ -30,6 +30,12 @@ Overriding a vanilla key errors **unless** the file sits in a replace folder:
 language folder (other-language players see raw keys otherwise) — duplicating the English text
 into each is standard. Complex conditional text: `common/customizable_localization/`.
 
+Match localization to its caller. `ROOT.Char` worked for recorded character-scoped customizable localization, but blanked a player-owned GUI string in a September 2026 test. `GetPlayer` worked for that panel; event text must retain its event context. `Custom2` uses the called character as root and the second character as `scope:second`.
+
+Literal `[` starts a data function; the recorded 1.19 parser did not accept `\[` as an escape. Use another marker for literal log or UI text. `GetUINameNoTooltip` can render the player as "you"; `GetUINameNotMeNoTooltip` avoids that, while `GetNameNoTooltip` gives a name without the titles added by the UI-name family.
+
+Text-format tags also come from `jomini/gui/jomini/basetextformatting.gui`. Recorded 1.19 resolution was first-definition-wins with explicit `override = yes`, rather than script's last-definition rule. Check both layers before changing a tag.
+
 ## History modding
 
 Folder: `history/`. Format (see `history/_history.info`): base key-values, then
@@ -69,9 +75,10 @@ vanilla file (same filename) or use `replace_path`.
 **Landed titles** (`common/landed_titles/`, schema `_landed_titles.info`). Tiers by prefix:
 `b_` barony < `c_` county < `d_` duchy < `k_` kingdom < `e_` empire, plus `h_` hegemony.
 Hierarchy is **nested**: county inside duchy, containing ≥1 barony; each barony needs
-`province = <map id>`. Titular titles possible only at duchy+
-(`k_x = { color = { 100 255 200 } }`); **counties/baronies cannot be titular** — they are bound
-to the map. Attributes: `color`, `capital = c_x`, `definite_form`, `landless`,
+`province = <map id>`. Ordinary territorial counties and baronies belong to the map.
+Higher-tier titles can be titular (`k_x = { color = { 100 255 200 } }`). Native count-tier
+landless family titles are a separate pattern, such as `c_nf_yamato`; inspect their domicile
+and government rules before adapting them for a historical bookmark. Attributes: `color`, `capital = c_x`, `definite_form`, `landless`,
 `de_jure_drift_disabled`, `male_names`/`female_names` (regnal pools), `cultural_names`,
 `ai_primary_priority`. Loc: `<title>` + `<title>_adj`. A coat of arms named identically to the
 title auto-applies.
@@ -101,6 +108,8 @@ list (`culture/name_lists/`), era progression via innovations (`culture/innovati
 `pillars/00_ethos.txt` for the minimal shape.
 
 ## Religion
+
+The nested-faith description below applies to pre-Crozier data. In 1.20, use the separate faith and rite databases described in [the Crozier guide](../../ck3-update-to-crozier/references/faiths-and-rites.md). Additional runtime findings for religion mappings, contracts and domicile ownership are in [Crozier runtime notes](crozier-runtime-notes.md).
 
 `common/religion/religion_types/` files define religions containing nested `faiths = { }` blocks.
 Religion level: `family` (from `religion_family_types/`), `doctrine =` lines applied to all
@@ -132,8 +141,28 @@ Supernatural/immortal characters: vanilla supports `immortal = yes`, `can_have_c
 needed — see `mods/pod.md`). Trait-XP tracks (`has_trait_xp`, `add_trait_xp`) double as
 progression ladders (see `mods/agot.md` pattern 5).
 
+Traits have no supported `hidden = yes` field in the recorded 1.19 schema and corpus checks. Use a variable and scripted trigger for an invisible gate. A sex restriction can reject `add_trait`; assert the trait exists before using it as a visual fixture.
+
+## Modifier names
+
+A mod cannot invent a modifier type through `common/modifier_definition_formats/`; that database describes display for engine-defined names. Generated per-scheme families include `<scheme>_scheme_phase_duration_add`, `<scheme>_enemy_scheme_phase_duration_add` and `max_<scheme>_schemes_add`, including custom schemes. A negative phase-duration value makes a scheme faster. The recorded 1.19 checks found no per-scheme success-chance family; category-level chance modifiers are a different contract.
+
+Read the target dump and actual usage before rejecting a generated name solely because it lacks a display entry. `_*.info` files can also omit supported fields: the recorded scheme schema omitted `success_desc`, `desc` and `name` used by vanilla. Cross-check the schema against working callers.
+
 ## Dynasties
 
 `common/dynasties/` + `common/dynasty_houses/`: a house belongs to a dynasty; character history
 references either via `dynasty =` or `dynasty_house =`. Legacies: `common/dynasty_legacies/` +
-`common/dynasty_perks/`.
+`common/dynasty_perks/`. Check installed `common/dynasty_perks/_dynasty_perks.info` for the
+doctrine-scoped modifier key: CK3 1.21 uses `faith_character_modifier` rather than legacy
+`doctrine_character_modifier`.
+
+## Artifacts & holy-site relics
+
+Artifact definitions are split across `common/artifacts/` (`types/`, `slots/`, `templates/`,
+`visuals/`, `blueprints/`, `features/`, `feature_groups/`). Artifacts are runtime instances spawned
+with `create_artifact`; a creation effect alone does not wire discovery, historical assignment, or
+player acquisition (those come from `on_game_start_after_lobby`, character history, decisions,
+events, or inspirations). In CK3 1.20+/1.21, `_templates.info` adds `is_holy_relic` (root =
+faith, `scope:artifact` = artifact) and `_slots.info` adds `holy_site = yes`,
+`available_holy_site`, and `allow_any_type_or_category = yes` for holy-site enshrinement slots.

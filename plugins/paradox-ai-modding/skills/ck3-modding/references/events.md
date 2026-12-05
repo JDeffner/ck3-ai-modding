@@ -42,7 +42,11 @@ my_events.0001 = {               # keep numeric IDs <= 9999
 - Chaining/delays: `trigger_event = { id = my_events.0002  days = { 7 14 } }`
   (`days`/`months`/`years`, ranges allowed); `trigger_event = { on_action = my_on_action }`.
 - `on_trigger_fail` runs if `trigger` fails.
-- **You cannot override a single vanilla event** — whole file only.
+- In pre-Crozier builds, replacing a vanilla event required the original filename. Crozier documents `id_override_priority` for individual event definitions in another file. Read [the target-version contract](../../ck3-update-to-crozier/references/events-and-other-changes.md) before converting an override; hot reload does not verify load-time priority.
+
+Keep at least one option ungated, or provide `fallback = yes`. If every option has a failing trigger, the player can receive a window with no way to close it. A cosmetic portrait can use its own `trigger` instead of blocking the whole event. If a selected courtier is mechanically required, gate the event with the same eligibility conditions used by its selector.
+
+A `random_list` directly in an option exposes normalized odds in the native hover. A computed weight modifier needs `add = { value = my_value multiply = 2 }`, not a bare `add` followed by `multiply`. These authoring hazards were recorded against CK3 1.19; cross-check the target schema and native callers.
 
 ## on_actions
 
@@ -88,6 +92,14 @@ or a self-retriggering on_action. Never nest `every_living_character` inside a p
 pulse (N² lag). Pulses that iterate characters must run over BOUNDED lists
 (`every_in_global_list` + `limit`), ideally with an amortization counter; see `mods/agot.md`
 pattern 9 for the worked example.
+
+### Measured ordering in CK3 1.19
+
+A probe mod appended tagged `debug_log` effects to native hooks. About 30 birth clusters gave `on_birth_child`, then `on_birth_mother`, then `on_birth_father`, then `on_birth_real_father` when applicable. Vanilla file order did not match execution order.
+
+Within one tested hook, the inline effect ran before appended child on_actions; same-file appends preceded other-file appends. Use a separate probe mod to settle a current-build ordering dependency. Do not infer order from file layout or extend this result to every hook.
+
+There is no recorded `on_war_lost_*` hook in that build. The winner hooks expose both parties, so a loss record can be emitted from the winning hook. Recheck the current hook catalog before adding a workaround.
 
 ## Story cycles (per-character clocks — the right tool for AI-driven mechanics)
 
@@ -177,6 +189,8 @@ The `redirect` pattern above is the standard way to route "ask my liege about X"
 - On AI-offered hostile interactions always bound `ai_targets` with `max` and pre-filter with
   `ai_target_quick_trigger` before an expensive `is_shown`.
 
+`is_available` gates the player as well as AI. In the recorded 1.19 interaction tests, using `always = no` there to block AI also blocked the player's action. Put AI-only refusal in the appropriate AI weight instead. Resolve an opinion target through the actual actor/recipient scope; `opinion_of_actor` is not an event-target link.
+
 ## Related systems (same pattern; each folder has an `.info`)
 
 - **Schemes** (`common/schemes/scheme_types/` + `agent_types/`, agent-based since 1.13),
@@ -185,3 +199,5 @@ The `redirect` pattern above is the standard way to route "ask my liege about X"
   **secrets** (`common/secret_types/` — full lifecycle hooks incl. `on_owner_death` ownership
   transfer; see `mods/agot.md` pattern 8), **important_actions** (`common/important_actions/` —
   alerts/feed entries, `combine_into_one`, `open_interaction_window`; see `mods/agot.md` pattern 7).
+
+A secret's `is_valid` ran without a root scope during world seeding in recorded 1.19 tests. Put owner checks inside `scope:secret_owner`, following the native secret schema. Test seeding as well as runtime creation; a check that works in a character effect does not establish the secret callback's context.

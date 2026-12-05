@@ -19,6 +19,8 @@ Preserve existing campaigns. Use a separate non-Ironman test campaign and named 
 
 ## Run the relevant checks
 
+When available, use the [pxtk log checkpoint workflow](../ck3-modding/references/pxtk.md) to separate new errors from earlier records. Read rotation and partial-line status; retain unparsed entries. Combine log evidence with the observed game behavior.
+
 1. Reconcile the selected checklist with current implementation and later design changes. Mark removed behavior as superseded; do not count it as passed.
 2. Start at the normal decision, interaction, scheme, activity, or UI entry point. Use debug fixtures for difficult preconditions, then exercise that normal path. Firing a result event proves only that event, not its caller or timing.
 3. Record the immediate baseline, expected outcome, actual outcome, game date, and evidence. Check costs and rewards as deltas. Cover player, AI, failure, cooldown, and persistence paths when relevant to the requested change.
@@ -32,6 +34,8 @@ Fix confirmed bugs when the task authorizes fixes, using [ck3-modding](../ck3-mo
 Keep the loaded build distinct from source on disk. An edited file, accepted reload command, or tooltip preview does not prove the running caller uses the correction.
 
 Queue fixes awaiting reload or restart and continue outstanding tests that remain possible in the current session. Restart only when no remaining test can continue in that session and restart is authorized. Preserve logs and a checkpoint before recovery because a new launch may replace logs. One observed hot-reload result does not establish behavior for every database or asset.
+
+If the session crashes, use [ck3-crash-reports](../ck3-crash-reports/SKILL.md) to read the captured report before recovery or further source changes.
 
 For each queued fix, record changed files, the required reload action if known, and the normal entry path needed for retest. After reload, assert the actual outcome again.
 

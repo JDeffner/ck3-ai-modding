@@ -6,7 +6,7 @@ Start with the installed schema and a working native example. Read a recipe when
 
 | Recipe | Status |
 |---|---|
-| [activities](patterns/activities.md) | Imported example; verify before use |
+| [activities](patterns/activities.md) | Dedicated activity workflow, custom intents, event pacing and native artwork |
 | [ai](patterns/ai.md) | Imported example; verify before use |
 | [buildings](patterns/buildings.md) | Imported example; verify before use |
 | [casus-belli](patterns/casus-belli.md) | Imported example; verify before use |

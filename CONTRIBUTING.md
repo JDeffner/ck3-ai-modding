@@ -3,7 +3,7 @@
 Corrections and additions are welcome. One bar keeps this repo useful: nothing lands on
 hearsay.
 
-The maintained skills live in `plugins/paradox-ai-modding/skills/`. Keep game-specific guidance with its game. CK3 GUI and playtesting have separate workflows; events, decisions, traits, and other systems remain references. Add a skill only when it has a distinct trigger, procedure, and result.
+The maintained skills live in `plugins/paradox-ai-modding/skills/`. Keep game-specific guidance with its game. CK3 GUI, activities, bookmarks, encyclopedia authoring, and playtesting have separate workflows; standalone events, decisions, traits, and other systems remain references. Add a skill only when it has a distinct trigger, procedure, and result.
 
 For another game, follow the [Adding a Game guide](https://github.com/JDeffner/paradox-ai-modding/wiki/Adding-a-Game).
 Human setup and maintenance guides live in the [wiki](https://github.com/JDeffner/paradox-ai-modding/wiki);

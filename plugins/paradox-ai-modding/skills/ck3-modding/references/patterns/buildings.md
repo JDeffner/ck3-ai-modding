@@ -7,8 +7,7 @@
 - Buildings modify a county's stats (tax, levy, development, etc.)
 - Each building has a type: regular (available everywhere), special (specific holding), duchy_capital (duchy capital buildings)
 - Buildings can have multiple levels, each upgrading the previous
-- Localization keys follow the pattern: `building_<key>` for the name, `building_<key>_desc` for description
-- **IMPORTANT**: Building localization uses the prefix `building_` NOT `building_type_` — but some special buildings use `building_type_` prefix. Check vanilla examples for the specific building type you're creating.
+- Localization keys depend on the target CK3 version: older releases used `building_<key>` / `building_<key>_desc` (with `building_type_<key>` for shared base names), whereas CK3 1.21 (Florin) vanilla `buildings_l_english.yml` uses bare building IDs (`castle_01:`, `castle_01_desc:`, `castle_02:`) referencing `$building_type_<base>$`. Always check the target installation's `localization/english/buildings_l_english.yml` before choosing a prefix.
 - Cost uses `cost_gold` for gold and `cost_prestige` for prestige (flat keys). Legendary/special buildings may use `cost = { gold = X }` block syntax instead.
 - Buildings need the `is_enabled` / `can_construct` triggers to control availability
 

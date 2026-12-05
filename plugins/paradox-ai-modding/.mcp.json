@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pxtk": {
+      "command": "pnpm",
+      "args": ["dlx", "pxtk-cli@latest", "mcp"]
+    }
+  }
+}

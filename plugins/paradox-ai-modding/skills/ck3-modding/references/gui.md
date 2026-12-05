@@ -255,6 +255,8 @@ dynamicgridbox = {
   with `enabled = "[ScriptedGui.IsValid( GuiScope... )]"` (vanilla `window_faith.gui`).
 - Tooltip: `tooltip = "[PlayerGuiBuildTooltip('name')]"`.
 - Heavy script_values read by UI recompute EVERY FRAME; keep them cheap.
+- When a datamodel entry supplies a `Scope`, pass `Scope.Self` to `AddScope`. A bare `Scope` failed argument conversion in recorded 1.19 tests. `Scope.Char.MakeScope` parsed but returned no usable runtime value in the tested caller. Parse-clean expressions still need a click and state assertion.
+- Multiple `onclick` lines on one button can all run. Vanilla uses this for combined actions; verify their sequence if one action depends on another.
 - **No space before `(` or `.`** in data bindings  -  `Execute (` silently breaks.
 - UI values are typed (int32, CFixedPoint, float, CString…); cast with `IntToFixedPoint`,
   `FixedPointToFloat` etc. when a property demands a type (`alpha` wants float).
@@ -283,6 +285,14 @@ Use an installed GUI preview if available for layout iteration. It does not prov
 Use fresh dump_data_types output for unfamiliar bindings. For a full runtime session, follow [ck3-playtest](../../ck3-playtest/SKILL.md). If the game is unavailable, state which visual and behavior checks remain unrun.
 
 ## Pitfalls
+
+Recorded 1.19 sidebar failures add three checks to the layout pass. Give autoresizing text an explicit `max_width`; overflow can put the close button outside the window's clickable rect. Give a content-dependent tab a `minimumsize` if hiding its empty-state message would collapse its width. Clear `hide_bottom_left_HUD` in the custom window's `_hide` state when using that native HUD flag; hiding only an outer widget left the vanilla portrait hidden.
+
+An anchored child inside `button_standard` was rejected as positioned content inside a layout. Plain widgets and the tested `flowcontainer` allowed anchored children. For one clickable row, the tested arrangement used a full-size button beneath click-transparent anchored content. Check the actual parent type rather than adding anchors to an hbox/vbox.
+
+Native vertical progress bars filled bottom-up with direct values in the September 2026 session. Test zero, intermediate values, just below maximum and maximum through each real reader. A custom-panel image and native trait icon can use different texture paths.
+
+In the October 2026 engine logs, `modify_texture` rejected an explicit `texture` and `color` in the same block. Read a native example for the intended operation instead of combining them. The source correction was made, but its rendered result was still awaiting retest.
 
 Known **hard crashes**:
 

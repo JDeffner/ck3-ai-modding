@@ -1,5 +1,7 @@
 # Validating mod code with ck3-tiger
 
+For comparisons across game builds, read [version-transitions.md](version-transitions.md). Tiger release numbers are independent of CK3 versions. Verify the supported game version, pass the correct installation explicitly, and inspect diagnostic severities even when the process exits successfully. Keep old-mod/old-game, old-mod/new-game, and updated-mod/new-game results separate.
+
 ck3-tiger (github.com/amtep/tiger) is the standard CK3 lint/validator. It loads vanilla plus the
 mod and checks cross-references, scopes, syntax, loc, and idioms. Run it after writing code,
 BEFORE telling the user to test in-game. After a game update, check validator support and investigate version-mismatch diagnostics before treating them as mod errors.
@@ -10,8 +12,8 @@ and docs `filter.md`/`annotations.md`). `<tiger>` below = the full path to the c
 executable on this machine (environment.md); its sibling files (`ck3-tiger-auto`, `ck3-tiger.conf`,
 `filter.md`) live in the same folder. A Linux build for headless sandbox runs, if installed, sits
 next to the Windows install folder as a `ck3-tiger-linux-<version>` sibling — list the parent
-folder of `<tiger>` to find it. The CK3 Modding Toolkit VS Code extension (`JDeffner.ck3-modding-toolkit`) can also download it for you
-(command "CK3 Tiger: Download or Update Binary").
+folder of `<tiger>` to find it. The Paradox Modding Toolkit VS Code extension (`JDeffner.px-toolkit`) can also download it for you
+(command "Paradox Tiger: Download or Update Binary").
 
 The `.exe` cannot run in a Linux sandbox and the Linux binary cannot run on Windows; pick the one
 that matches the shell the agent actually has. Read `filter.md`/`annotations.md` in the install
@@ -118,6 +120,6 @@ Cross-check `confidence`: `Weak` reports are the false-positive-prone ones.
   baselines, not by ignoring the tool.
 - A run drowning in loc Warnings is not "broken code": fix Error/Fatal first, defer loc until the
   content is stable, then re-enable the loc key and clean up.
-- Run `--version` once per session to confirm the build matches the installed CK3 patch (both local
-  builds are v1.19.0 = CK3 1.19; re-download the matching release from
-  github.com/amtep/tiger/releases after a CK3 update).
+- Run `--version` once per session to confirm the build matches the installed CK3 patch (for
+  example, Tiger 1.19.0 targets CK3 1.19 and warns on newer releases such as 1.20 Crozier or
+  1.21 Florin; download a matching release from github.com/amtep/tiger/releases when available).

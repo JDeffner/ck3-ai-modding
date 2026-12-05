@@ -138,7 +138,7 @@ entity = {
 ```
 
 - `pdxmesh` — Points to a `.mesh` file (exported from Blender/Maya with the CK3 exporter). Each `meshsettings` block configures one submesh with textures and shader.
-- `entity` — A named wrapper around a `pdxmesh`. Entities are what the game references in code, GUI, and map object definitions.
+- `entity` — A named wrapper around a `pdxmesh`. Entities are what the game references in code, GUI, and map object definitions. A `pdxmesh` and an `entity` can share the same name while remaining distinct kinds; verify which kind the caller references.
 - Asset files can live anywhere under `gfx/models/` and the game loads them all automatically.
 
 ## Texture Format Standards
@@ -151,9 +151,9 @@ All textures use DDS format. Different texture types require specific compressio
 | `_normal.dds` | Normal map | BC5 (ATI2) | Tangent-space normals |
 | `_properties.dds` | Material properties | BC1 (DXT1) | Packed channels: R=roughness, G=metallic, B=AO |
 
-Common texture sizes: 512x512, 1024x1024, 2048x2048 (always power-of-two).
+Common texture sizes: 512x512, 1024x1024, 2048x2048 (always power-of-two). Block-compressed DDS formats (BC1/BC3/BC5) require dimensions divisible by 4; non-multiple-of-4 textures must use an uncompressed DDS format (such as BGRA8).
 
-Generate mipmaps for all textures except portrait palettes (which must be exactly 256x256, no mipmaps).
+Match the mip chain to the asset's consumer and the target game's corresponding texture. In Crozier, many portrait and clothing blend masks stop at 256 by 256, while other masks retain full chains. Blend masks can also carry meaningful RGB channel data under `alpha = 0`; avoid export paths that zero RGB pixels where alpha is transparent. See the [Crozier mask findings](../../../ck3-update-to-crozier/references/portrait-masks.md) before changing their export settings. Portrait palettes use their separate format requirements above.
 
 Tools: Intel Texture Works (Photoshop plugin), GIMP DDS plugin, or `texconv` from DirectXTex.
 
@@ -370,6 +370,12 @@ Scripted animations are referenced by key from court roles, events, and other an
 - `references/patterns/map-objects.md` — 3D map objects, building models, placement
 
 Map object data files live in `gfx/map/map_object_data/` and reference entities defined in `.asset` files.
+
+## Modifier Packs, Particle Node Graphs & Media Files
+
+- **Animation modifier packs** (`gfx/portraits/portrait_animations/animations.modifierpack`): named packs containing `portrait_modifier = { trigger = { ... } animations = ... animations_props = ... }` blocks. Their values reference modifier entries under `gfx/portraits/portrait_modifiers/` (such as `00_animation_expressions.txt` and `00_animation_props.txt`).
+- **Particle & compound node graphs** (`gfx/particles/*.particle2`, `gfx/compound_nodes/*.compound`): acyclic node graphs paired with optional sibling `.editordata` files (`NodeEditorMeta`) that store node layout coordinates. Vanilla and authored files use both snake_case (`output_pins`, `linked_pin`) and PascalCase (`OutputPins`, `LinkedPin`) field spellings; renaming an exposed pin must update matching consumer `linked_pin`/`LinkedPin` references, and cycles are invalid.
+- **Audio banks & video**: `sound/banks/*.bank` (loaded via `sound/init.audio2`) are FMOD Studio RIFF/FSB5 banks. Inspecting or decoding FSB5 audio samples does not establish FMOD event routing; event paths live in `sound/GUIDs.txt` and bank event metadata. `.bk2` files are Bink 2 videos (referenced with `video = yes` in `common/event_backgrounds/`).
 
 ## Checklist
 - [ ] DDS files saved in correct format (BC3/DXT5 for icons with alpha, BC1/DXT1 for opaque)

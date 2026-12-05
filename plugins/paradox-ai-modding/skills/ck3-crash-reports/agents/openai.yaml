@@ -1,0 +1,4 @@
+interface:
+  display_name: "CK3 Crash Reports"
+  short_description: "Read CK3 crash evidence and identify the next check"
+  default_prompt: "Use $ck3-crash-reports to read this Crusader Kings III crash report and explain what the evidence supports."

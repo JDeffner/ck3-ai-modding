@@ -1,6 +1,6 @@
 ---
 name: ck3-modding
-description: Create, change, and debug Crusader Kings III mod scripts, localization, setup, and compatibility. Use for CK3 events, decisions, traits, schemes, activities, history, culture, religion, and related game systems. For CK3 interface work use ck3-gui; for live checklist runs use ck3-playtest. Does not cover Victoria 3 or other Paradox games.
+description: Create, change, and debug Crusader Kings III mod scripts, localization, setup, and compatibility. Use for CK3 events, decisions, traits, schemes, activities, history, culture, religion, and related game systems. For CK3 interface work use ck3-gui; for encyclopedia entries use ck3-encyclopedia; for live checklist runs use ck3-playtest. Does not cover Victoria 3 or other Paradox games.
 ---
 
 # CK3 Modding
@@ -9,6 +9,12 @@ Implement the requested CK3 behavior using the installed game's schemas and work
 
 ## Establish the environment
 
+When pxtk or its MCP tools are available, use [toolkit commands](references/pxtk.md) for source lookups, scaffolds, localization, texture preparation and validation. This is optional; retain the direct game-source workflow when the toolkit is unavailable.
+
+During first-time plugin setup, follow that guide's optional terminal-access offer if `pxtk` is missing from PATH. Install it globally only when the user chooses that option; normal modding work does not require it.
+
+For a suspected pxtk CLI or MCP defect, first ask whether the user wants a bug report prepared. Wait for agreement before report-specific collection, issue searches or drafting. Then follow the same guide's reporting workflow and show the draft before any authorized submission. If they decline or have not answered, continue modding without preparing the report.
+
 Read the mod project's instructions and current worktree status. Reuse its confirmed game, log, mod, Workshop, and tiger paths. If they are missing, read [environment.md](references/environment.md). Keep machine paths and project rules in the project, not in this portable skill. Never edit the game installation or subscribed Workshop sources.
 
 The maintained source is `plugins/paradox-ai-modding/skills/` in `JDeffner/paradox-ai-modding`. Installed caches and copied skills are deployment copies. Make reusable corrections in the source repository, then update the installation. Do not regenerate skills from the old Paradox Toolkit repository.
@@ -16,10 +22,15 @@ The maintained source is `plugins/paradox-ai-modding/skills/` in `JDeffner/parad
 ## Choose the workflow
 
 - For scripts and content, use the workflow below and load only the relevant references.
+- For activities, phases, custom intents, activity event pacing, or activity artwork, read [ck3-activities](../ck3-activities/SKILL.md). Use the shared scripting and validation workflow here for its implementation.
+- For bookmarks, starting-character cards, map highlights, saved preview portraits or weekly starts, read [ck3-bookmarks](../ck3-bookmarks/SKILL.md). Campaign setup still uses the history and scripting workflow here.
+- For encyclopedia entries, game-concept tooltips, aliases, and linked reference indexes, read [ck3-encyclopedia](../ck3-encyclopedia/SKILL.md). Gameplay changes still use the scripting workflow here.
 - For custom windows, HUD integration, layout, or data bindings, read [ck3-gui](../ck3-gui/SKILL.md). Read scripting references here when the interface also changes game behavior.
 - For a live checklist run, visual verification, or retesting a runtime fix, read [ck3-playtest](../ck3-playtest/SKILL.md). A project's own playtesting skill supplies its scenarios and local tools.
+- For crash reports, exception files, or archived crash logs, read [ck3-crash-reports](../ck3-crash-reports/SKILL.md) before attributing a cause or changing source files.
+- For an update from 1.19.0.6 to 1.20.0.2, read [ck3-update-to-crozier](../ck3-update-to-crozier/SKILL.md) for the researched faith, rite, mask, and event changes.
 
-Install the three CK3 skill directories together when using direct installation. They share references. Ordinary script work does not require loading GUI or playtesting instructions until that workflow is needed.
+Install the CK3 skill directories together when using direct installation. They share references. Ordinary script work does not require loading GUI, playtesting, or Crozier migration instructions until that workflow is needed.
 
 ## Author and validate
 
@@ -47,8 +58,10 @@ Install the three CK3 skill directories together when using direct installation.
 | Syntax, scopes, variables, lists, effects, triggers, values | [language.md](references/language.md) |
 | Events, on_actions, decisions, interactions, schemes, activities, story cycles | [events.md](references/events.md) |
 | Localization, history, map, titles, CoA, culture, religion, traits, dynasties | [content.md](references/content.md) |
+| Crozier government mappings, task-contract state, personal and institutional domiciles | [Crozier runtime findings](references/crozier-runtime-notes.md) |
 | GUI examples and layout findings | [gui.md](references/gui.md) |
 | Static validation | [validation.md](references/validation.md) |
+| Updating a mod for a new game version, migration fixtures, compatching tools | [version-transitions.md](references/version-transitions.md) |
 | Console, logs, portraits, troubleshooting | [debugging.md](references/debugging.md) |
 | Mod conflicts and total-conversion submods | [compat.md](references/compat.md), [check_compat.sh](scripts/check_compat.sh) |
 | Secrecy, supernatural systems, custom UI patterns | [pod.md](mods/pod.md) |
